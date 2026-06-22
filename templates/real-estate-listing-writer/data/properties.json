@@ -1,0 +1,50 @@
+[
+  {
+    "address": "123 Maple Street, Austin, TX 78701",
+    "beds": 4,
+    "baths": 3,
+    "sqft": 2400,
+    "lot_size": "0.25 acre",
+    "year_built": 2008,
+    "features": ["fenced yard", "top-rated schools", "finished basement", "family room"],
+    "neighborhood": "Cedar Park",
+    "price": "$725,000",
+    "property_type": "single-family home"
+  },
+  {
+    "address": "8 Skyline Drive, Beverly Hills, CA 90210",
+    "beds": 6,
+    "baths": 7,
+    "sqft": 8200,
+    "lot_size": "1.2 acres",
+    "year_built": 2019,
+    "features": ["pool", "wine cellar", "home theater", "smart home", "chef's kitchen"],
+    "neighborhood": "Beverly Hills",
+    "price": "$14,500,000",
+    "property_type": "estate"
+  },
+  {
+    "address": "45 Oak Lane, Portland, OR 97214",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1500,
+    "lot_size": "0.15 acre",
+    "year_built": 1995,
+    "features": ["hardwood floors", "updated kitchen", "two-car garage"],
+    "neighborhood": "Hawthorne",
+    "price": "$485,000",
+    "property_type": "bungalow"
+  },
+  {
+    "address": "900 Hillside Way, Aspen, CO 81611",
+    "beds": 5,
+    "baths": 6,
+    "sqft": 6500,
+    "lot_size": "2.0 acres",
+    "year_built": 2021,
+    "features": ["pool", "spa", "waterfront", "fenced yard", "top-rated schools", "chef's kitchen"],
+    "neighborhood": "Red Mountain",
+    "price": "$22,000,000",
+    "property_type": "estate"
+  }
+]
