@@ -1,0 +1,6 @@
+Sample clinical notes for testing:
+
+Patient with type 2 diabetes mellitus, A1C 8.5. Currently on metformin 1000mg BID. Discussed lifestyle modifications.
+65-year-old male with hypertension, BP 152/94 today. Started lisinopril 10mg daily.
+Chronic lower back pain for 6 weeks. No radicular symptoms. PT referral.
+Asthma exacerbation, prescribed prednisone burst and albuterol inhaler.

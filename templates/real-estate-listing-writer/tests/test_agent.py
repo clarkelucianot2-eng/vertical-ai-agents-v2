@@ -1,96 +1,64 @@
-"""Tests for real-estate listing writer."""
+"""Tests for real estate listing writer."""
 import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from agent import agent, write_listing, write_batch, detect_tone
+from agent import write_listing, detect_style
+from vertical_agent import Input
 
 
-def test_family_tone_for_school_features():
-    spec = {
-        "address": "1 Test Ln", "beds": 3, "baths": 2, "sqft": 1800,
-        "lot_size": "0.2 acre", "year_built": 2010,
-        "features": ["fenced yard", "top-rated schools", "finished basement"],
-        "neighborhood": "Testville", "price": "$500,000",
-        "property_type": "single-family home",
-    }
+def test_luxury_listing():
+    spec = {"beds": 5, "baths": 6, "sqft": 7500,
+            "features": ["pool", "wine cellar", "gated community"],
+            "neighborhood": "Beverly Hills", "price": "8,500,000"}
     out = write_listing(spec)
-    assert out["tone"] == "family"
-    assert "Spacious" in out["headline"] or "family home" in out["headline"]
-    assert "Testville" in out["description"]
-    assert isinstance(out["highlights"], list) and len(out["highlights"]) >= 3
-    assert isinstance(out["social_caption"], str) and len(out["social_caption"]) > 0
-    print("OK family tone")
+    assert out["style"] == "luxury"
+    assert len(out["description"]) > 100
+    assert "Estate" in out["headline"] or "luxury" in out["headline"].lower()
+    print("OK luxury")
 
 
-def test_luxury_tone_for_pool_and_wine_cellar():
-    spec = {
-        "address": "8 Skyline Dr", "beds": 6, "baths": 7, "sqft": 8000,
-        "lot_size": "1.0 acre", "year_built": 2018,
-        "features": ["pool", "wine cellar", "home theater", "smart home"],
-        "neighborhood": "Beverly Hills", "price": "$12M",
-        "property_type": "estate",
-    }
+def test_family_friendly_listing():
+    spec = {"beds": 4, "baths": 3, "sqft": 2400,
+            "features": ["fenced yard", "playroom", "near top school"],
+            "neighborhood": "Maple Grove", "price": "650,000"}
     out = write_listing(spec)
-    assert out["tone"] == "luxury"
-    assert "Beverly Hills" in out["headline"]
-    assert "chef's kitchen" in out["description"].lower() or "chef" in out["description"].lower()
-    assert out["highlights"]  # non-empty
-    print("OK luxury tone")
+    assert out["style"] == "family-friendly"
+    print("OK family_friendly")
 
 
-def test_standard_tone_when_neither_set():
-    spec = {
-        "address": "45 Oak Ln", "beds": 3, "baths": 2, "sqft": 1500,
-        "lot_size": "0.15 acre", "year_built": 1995,
-        "features": ["hardwood floors", "two-car garage"],
-        "neighborhood": "Hawthorne", "price": "$450,000",
-        "property_type": "bungalow",
-    }
+def test_modern_listing():
+    spec = {"beds": 3, "baths": 2, "sqft": 1800,
+            "features": ["renovated", "smart home", "open floor plan"],
+            "neighborhood": "Downtown", "price": "925,000"}
     out = write_listing(spec)
-    assert out["tone"] == "standard"
-    assert "Move-in ready" in out["headline"]
-    assert out["word_count"] >= 200
-    print("OK standard tone")
+    assert out["style"] == "modern"
+    print("OK modern")
 
 
-def test_description_word_count_in_range():
-    spec = {
-        "address": "1 Anywhere", "beds": 4, "baths": 3, "sqft": 2200,
-        "lot_size": "0.3 acre", "year_built": 2005,
-        "features": ["fenced yard"],
-        "neighborhood": "Anywhere", "price": "$600,000",
-        "property_type": "home",
-    }
+def test_charming_historic_listing():
+    spec = {"beds": 4, "baths": 2, "sqft": 2600, "year_built": 1925,
+            "features": ["original hardwood", "fireplace", "crown molding"],
+            "neighborhood": "Old Town", "price": "875,000"}
     out = write_listing(spec)
-    wc = out["word_count"]
-    # Spec says 200-300 words; our template bank plus closing guarantees >= 200.
-    # Upper bound is not enforced strictly (bank is short), but should be reasonable.
-    assert 200 <= wc <= 400, f"word count out of range: {wc}"
-    print(f"OK description word count: {wc}")
+    assert out["style"] == "charming-historic"
+    print("OK charming_historic")
 
 
-def test_batch_from_fixture():
-    specs = json.loads(
-        (Path(__file__).resolve().parents[1] / "data" / "properties.json").read_text()
-    )
-    out = write_batch(specs)
-    assert len(out) == 4
-    tones = {o["tone"] for o in out}
-    # Fixture includes family, luxury, standard, luxury_family — should hit at least 3.
-    assert len(tones) >= 3, f"expected >=3 tones, got {tones}"
-    # Every output has the required keys.
-    required = {"headline", "description", "highlights", "social_caption"}
-    for o in out:
-        assert required.issubset(o.keys())
-        assert o["description"].strip() != ""
-    print(f"OK batch: {len(out)} listings, tones={tones}")
+def test_listing_has_required_fields():
+    spec = {"beds": 3, "baths": 2, "sqft": 1500, "features": [], "neighborhood": "X", "price": "300,000"}
+    out = write_listing(spec)
+    for k in ("headline", "description", "highlights", "social_caption", "style"):
+        assert k in out, "missing key: " + k
+    assert isinstance(out["highlights"], list)
+    assert len(out["highlights"]) >= 1
+    print("OK required_fields")
 
 
 if __name__ == "__main__":
-    test_family_tone_for_school_features()
-    test_luxury_tone_for_pool_and_wine_cellar()
-    test_standard_tone_when_neither_set()
-    test_description_word_count_in_range()
-    test_batch_from_fixture()
-    print("\nAll 5 listing writer tests passed.")
+    test_luxury_listing()
+    test_family_friendly_listing()
+    test_modern_listing()
+    test_charming_historic_listing()
+    test_listing_has_required_fields()
+    print("\nAll 5 real estate tests passed.")

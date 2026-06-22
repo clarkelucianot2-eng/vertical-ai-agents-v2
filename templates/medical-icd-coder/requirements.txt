@@ -1,1 +1,1 @@
-# No external dependencies - stdlib only.
+# No external deps - stdlib only

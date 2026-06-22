@@ -1,24 +1,13 @@
-# Real Estate Listing Writer — Pricing
+# Real Estate Listing Writer - Pricing
 
-**Per-agent: $50/month**
+**Per-client: $50/month**
 
-Charge $50/mo per real estate agent. Agents typically write 4-12 listings
-per year; the writer handles the first draft in milliseconds. Your cost:
-$0 (pure template rendering, no LLM).
+Real estate agents pay $50/mo for unlimited listing copy generation. Each listing takes 30 minutes to write by hand; you do it in 30 seconds.
 
 **Y1: 100 clients = $60k ARR**
 
-## Sales angle
+# Sales angle
+Find real estate agents on Instagram. Their pain: 5+ listings/week, each takes 30+ minutes to write. Your pitch: 30 seconds, MLS-ready, 4 style variants.
 
-Target independent agents and small brokerages that still hand-write MLS
-descriptions in a hurry. The pain: agents spend 30-60 minutes per listing
-drafting copy from a blank page, often under deadline. Your pitch: drop in
-the property facts, get MLS-ready copy in under a second — and stay on brand
-with tone templates calibrated per listing (luxury vs. family vs. standard).
-
-## v2 follow-up
-
-Direct Zillow / Redfin listing push is a planned v2 follow-up. Today's
-output is copy-only; v2 adds an API integration layer that pushes the
-finished description straight to the listing service. Pricing may shift
-upward for that tier.
+# v2 follow-up
+Zillow/Redfin API integration: auto-pull specs from listing URL, no manual entry.

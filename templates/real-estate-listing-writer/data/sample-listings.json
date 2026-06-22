@@ -1,0 +1,59 @@
+[
+  {
+    "address": "100 Estate Way",
+    "beds": 5,
+    "baths": 6,
+    "sqft": 7500,
+    "features": [
+      "pool",
+      "wine cellar",
+      "gated community",
+      "tennis court"
+    ],
+    "neighborhood": "Beverly Hills",
+    "price": "8,500,000"
+  },
+  {
+    "address": "42 Family Lane",
+    "beds": 4,
+    "baths": 3,
+    "sqft": 2400,
+    "features": [
+      "fenced yard",
+      "playroom",
+      "near top school",
+      "family room"
+    ],
+    "neighborhood": "Maple Grove",
+    "price": "650,000"
+  },
+  {
+    "address": "7 Modern Ave",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1800,
+    "features": [
+      "renovated",
+      "smart home",
+      "open floor plan",
+      "minimalist"
+    ],
+    "neighborhood": "Downtown",
+    "price": "925,000"
+  },
+  {
+    "address": "12 Heritage Pl",
+    "beds": 4,
+    "baths": 2,
+    "sqft": 2600,
+    "year_built": 1925,
+    "features": [
+      "original hardwood",
+      "fireplace",
+      "crown molding",
+      "vintage character"
+    ],
+    "neighborhood": "Old Town",
+    "price": "875,000"
+  }
+]
